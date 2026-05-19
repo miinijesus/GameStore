@@ -1,0 +1,74 @@
+.gamepass-section{
+    width: 1920px;
+    margin: 0 auto;
+    height: 700px;
+
+    background-image: url("../../assets/images/gamepas.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+
+    margin-top: 50px;
+}
+
+.gamepass-content{
+    margin-top: 200px;
+    max-width: 800px;
+}
+
+.gamepass-subtitle{
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.gamepass-title{
+    font-size: 75px;
+    font-weight: 800;
+    color: #138a0b;
+    margin-bottom: 45px;
+}
+
+.gamepass-button{
+    background-color: #138a0b;
+    border: none;
+    padding: 10px 28px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: all .3s;
+
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+}
+
+.gamepass-button:hover{
+    opacity: 0.9;
+}
+
+.gamepass-tabs{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.gamepass-tabs button{
+    padding: 10px 16px;
+    border: none;
+    background: #138a0b;
+    cursor: pointer;
+    color: #fff;
+    transition: all .3s;
+}
+
+.gamepass-tabs button:hover{
+    background: #fff;
+    color: #138a0b;
+}

@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore{
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin(){
+      return isSigned() && request.auth.token.admin == true;
+    }
+
+    match /users/{userId} {
+      allow read: if isSigned() && (request.auth.uid == userId || isAdmin());
+
+      allow create: if isSignedIn() && request.auth.uid == userId;
+
+      allow update: if isSignedIn() && 
+      (
+        isAdmin() || 
+        (request.auth.uid == userId && 
+        !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['admin', 'role', 'isAdmin'])
+          )
+      )
+
+      allow delete: if isAdmin()
+    }
+
+    match /games/{gameId}{
+      allow read: if true;
+      allow create, update, delete: if isAdmin()
+    }
+
+    match /posts/{postId}{
+      allow read: if true;
+      allow create, update, delete: if  isAdmin()
+    }
+
+    match /contacts/{contactId}{
+      allow create: if true;
+      allow read, update, delete: if isAdmin()
+    }
+  }
+}
